@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro Alivio</title>
+    <link rel="stylesheet" href="estilo.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Contacto </h2>
+    <form id="formContacto">
+        <div class="group">
+            <label>Nombre:</label>
+            <input type="text" name="nombre" required minlength="3">
+        </div>
+        <div class="group">
+            <label>Teléfono:</label>
+            <input type="tel" name="telefono" required pattern="[0-9]{10}">
+        </div>
+        <div class="group">
+            <label>Email:</label>
+            <input type="email" name="correo" required>
+        </div>
+        <div class="group">
+            <label>Observaciones:</label>
+            <textarea name="observaciones" rows="4" required></textarea>
+        </div>
+        <button type="submit" id="btnEnviar">Enviar Datos</button>
+    </form>
+</div>
+
+<script>
+
+
+    const formulario = document.getElementById('formContacto');
+    formulario.addEventListener('submit', function(e) {
+        e.preventDefault();
+        Swal.fire({
+            title: 'Enviando...',
+            didOpen: () => { Swal.showLoading() }
+        });
+
+        const datos = new FormData(formulario);
+        fetch('enviar.php', { method: 'POST', body: datos })
+        .then(res => res.json())
+        .then(data => {
+            if(data.status === 'success') {
+                Swal.fire({ icon: 'success', title: '¡Enviado!', text: data.message });
+                formulario.reset();
+            } else {
+                Swal.fire({ icon: 'error', title: 'Error', text: data.message });
+            }
+        });
+    });
+</script>
+</body>
+</html>
